@@ -1,0 +1,36 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.11.1'
+    }
+}
+
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.dsh.mmadfree'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.dsh.mmadfree'
+        minSdk 26
+        targetSdk 34
+        versionCode 44
+        versionName '2.6.8'
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'module/AndroidManifest.xml'
+            res.srcDirs = ['module/res']
+            resources.srcDirs = ['module/unknown']
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.libxposed:api:102.0.0'
+}

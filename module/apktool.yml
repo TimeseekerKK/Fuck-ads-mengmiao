@@ -1,0 +1,17 @@
+version: 3.0.3
+apkFileName: mm-2.6.8.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 26
+  targetSdkVersion: 34
+versionInfo:
+  versionCode: 44
+  versionName: 2.6.8
+resourcesInfo:
+  packageId: 127
+doNotCompress:
+- arsc
+- META-INF/xposed/java_init.list
+- META-INF/xposed/scope.list
