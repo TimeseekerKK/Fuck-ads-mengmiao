@@ -45,9 +45,21 @@ KEYSTORE=/path/to/your.keystore KS_PASS=*** \
 
 ## 校验结果
 
-Gradle 构建已通过，生成包中的三份 LSPosed 配置与原包逐字节一致。重建包与原包的二进制内容有差异，未在真机上验证运行效果。
+用 [scripts/build.sh](scripts/build.sh) 重建后，与 Release 的 `mm-2.6.8.apk` 逐项比对：
+
+| 项 | 结果 |
+| --- | --- |
+| `classes.dex` | 逐字节一致（SHA-256 `f787a1c74a4d28812413811186c4a2144e5c5d15c8d4ce2e4f8f681a5b7a5a79`） |
+| `resources.arsc` | 逐字节一致（`c8ce8ab2bfb1b1459c4b5b5dfc920780b140c99cb8377d7c4c86367d4bb2f024`） |
+| `META-INF/xposed/` 三份配置 | 逐字节一致 |
+| `AndroidManifest.xml` | 语义一致（versionCode、versionName、包名、标签、描述、uses-sdk 全同）；二进制因编码与行号记录不同而不等 |
+| 整包 | 不同：重建包未签名，且 zip 条目的时间戳不同 |
+
+Gradle 构建在作者本机通过；本仓库未接 CI，这条未经第三方复现。
+
+Release 的 `mm-2.6.8.apk` 已在真机（Android + LSPosed）验证：激励广告自动关闭、奖励正常到账。自行重建的未签名包未做真机验证。
 
 | SHA-256 | 值 |
 | --- | --- |
-| 原始 APK | `ca40540d10949dc493a68d04085227580077fc6418d84c41ff170ebf2faece4a` |
+| Release `mm-2.6.8.apk` | `ca40540d10949dc493a68d04085227580077fc6418d84c41ff170ebf2faece4a` |
 | 签名证书 | `95b65dbceb9f6aefda120abb462062327e18c82a8ed2ebc1837047114a1ec731` |
