@@ -30,6 +30,19 @@
 
 Linux 和 macOS 使用 `./gradlew assembleRelease`。生成的文件位于 `build/outputs/apk/release/MMAdFree-release-unsigned.apk`。
 
+### 不走 Gradle 的构建路径
+
+只有 JDK、`aapt2`、`zipalign`、`apksigner` 和 `dalvik-exchange`（提供 `dx`）时，可用 [scripts/build.sh](scripts/build.sh)：
+
+```sh
+XPOSED_API_JAR=/path/to/api-102-classes.jar \
+ANDROID_JAR=/path/to/android.jar \
+KEYSTORE=/path/to/your.keystore KS_PASS=*** \
+./scripts/build.sh
+```
+
+`XPOSED_API_JAR` 是 `io.github.libxposed:api:102.0.0` 那个 `.aar` 里的 `classes.jar`。不设 `KEYSTORE` 时只产出未签名包。生成的文件位于 `build/mm-2.6.8-unsigned.apk`。
+
 ## 校验结果
 
 Gradle 构建已通过，生成包中的三份 LSPosed 配置与原包逐字节一致。重建包与原包的二进制内容有差异，未在真机上验证运行效果。

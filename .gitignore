@@ -9,3 +9,13 @@ dist/
 *.jks
 *.keystore
 *.p12
+
+# 手工构建产物
+resflat/
+*.class
+*.dex
+*.log
+
+# 调试/分析残留（含第三方应用信息，不入库）
+notes/
+*.smali
